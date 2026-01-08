@@ -179,35 +179,12 @@ public class GUIMain extends JFrame implements ActionListener{
         }
         if(e.getSource()==button3b){
             makeActionOnButton(2,1,button3b);
-
         }
         if(e.getSource()==button3c){
             makeActionOnButton(2,2,button3c);
+        }
 
-        }
-        //checking for win
-        if(ticTacTracker.checkWin(2)){
-            title.setText("player 2 wins the match click restart to refresh the game");
-            title.setForeground(Color.red);
-            UIManager.put("Button.disabledText", Color.red);
-            repaint();
-        }
-        else if(ticTacTracker.checkWin(1)){
-            title.setText("player 1 wins the match click restart to refresh the game");
-            disableButtons();
-            title.setForeground(Color.blue);
-            UIManager.put("Button.disabledText", Color.blue);
-            repaint();
-
-        }
-//        checking for cat-draw
-        else if(ticTacTracker.checkForTie()){
-            disableButtons();
-            UIManager.put("Button.disabledText", Color.gray);
-            repaint();
-            title.setText("Cat-draw, press reset button to play again");
-        }
-        player++;
+        //checks for reset button click
         if(e.getSource()==resetButton){
             title.setForeground(Color.black);
             title.setText("This is a game of tic tac toe, to play click a box for where you want to place your circle square");
@@ -234,6 +211,30 @@ public class GUIMain extends JFrame implements ActionListener{
             unUsedButton(button3c);
             enableButtons();
         }
+
+        //checking for win
+        if(ticTacTracker.checkWin(2)){
+            title.setText("player 2 wins the match click restart to refresh the game");
+            title.setForeground(Color.red);
+            UIManager.put("Button.disabledText", Color.red);
+            repaint();
+        }
+        else if(ticTacTracker.checkWin(1)){
+            title.setText("player 1 wins the match click restart to refresh the game");
+            disableButtons();
+            title.setForeground(Color.blue);
+            UIManager.put("Button.disabledText", Color.blue);
+            repaint();
+
+        }
+//        checking for cat-draw
+        else if(ticTacTracker.checkForTie()){
+            disableButtons();
+            UIManager.put("Button.disabledText", Color.gray);
+            repaint();
+            title.setText("Cat-draw, press reset button to play again");
+        }
+        player++;
 
     }
 

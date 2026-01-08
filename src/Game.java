@@ -1,10 +1,12 @@
 public class Game {
+
     int[][] ticTacMatrix;
     public void insertMatrix(int[][] matrix){
         ticTacMatrix = matrix;
 
 
     }
+    //resets the matrix
     public void resetGame(){
         for(int i=0;i<3;i++){
             for(int j=0;j<3;j++){
@@ -12,6 +14,7 @@ public class Game {
             }
         }
     }
+    //returns true if tie is detected, else returns false
     public Boolean checkForTie(){
         //checks if all squares are being used
         int count = 0;
@@ -32,6 +35,8 @@ public class Game {
             return 1;
         }
     }
+
+    //inputs player into the matrix with the number associated with them
     public void playerInput(int player, int x, int y){
         ticTacMatrix[x][y] = player;
     }
@@ -53,6 +58,7 @@ public class Game {
             }
             playerTickCount = 0;
         }
+
         //check for vertical 3 in a row
         for(int i=0; i<3; i++){
             for(int j=0; j<3; j++){
